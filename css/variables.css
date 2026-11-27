@@ -1,0 +1,68 @@
+/*
+  Цвета, шрифт и размеры.
+  Тема переключается атрибутом data-theme="light" / "dark" на <html>.
+  Хочешь поменять цвета — меняй только здесь.
+*/
+
+:root {
+  --font: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --sidebar-width: 236px;
+}
+
+/* Светлая тема (по умолчанию) — тёплый белый */
+[data-theme="light"] {
+  --bg: #f6f6f3;          /* фон страницы */
+  --surface: #ffffff;     /* карточки */
+  --surface-2: #f3f3ef;   /* вложенные блоки, поля ввода */
+  --hover: #eeeee9;
+  --line: #e8e8e2;        /* тонкие линии и рамки */
+  --line-2: #d9d9d2;
+
+  --text: #1c1c1a;
+  --text-2: #4a4a44;
+  --muted: #8a8a83;
+
+  --accent: #1c1c1a;      /* главные кнопки — почти чёрные */
+  --on-accent: #ffffff;
+  --ring: rgba(28, 28, 26, .12);
+
+  --up: #178f56;          /* рост */
+  --up-bg: #e7f5ec;
+  --down: #d0453c;        /* падение */
+  --down-bg: #fbecea;
+  --warn: #a8741a;
+  --warn-bg: #fbf3e3;
+
+  --shadow: 0 1px 2px rgba(20, 20, 15, .04), 0 8px 24px rgba(20, 20, 15, .06);
+  --overlay: rgba(30, 30, 25, .28);
+}
+
+/* Тёмная тема — нейтральный графит */
+[data-theme="dark"] {
+  --bg: #141413;
+  --surface: #1c1c1b;
+  --surface-2: #242422;
+  --hover: #2a2a28;
+  --line: #2b2b29;
+  --line-2: #383835;
+
+  --text: #ededea;
+  --text-2: #bdbdb6;
+  --muted: #8c8c85;
+
+  --accent: #ededea;
+  --on-accent: #141413;
+  --ring: rgba(237, 237, 234, .14);
+
+  --up: #5cbf8a;
+  --up-bg: rgba(92, 191, 138, .13);
+  --down: #ea7b70;
+  --down-bg: rgba(234, 123, 112, .13);
+  --warn: #d8a650;
+  --warn-bg: rgba(216, 166, 80, .12);
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --overlay: rgba(0, 0, 0, .55);
+}

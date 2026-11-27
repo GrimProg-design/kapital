@@ -1,0 +1,328 @@
+/* Повторяющиеся блоки: карточки, статистика, карточки активов, таблицы, окна, уведомления */
+
+/* ---------- Карточка ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 14px;
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 30px 0 14px;
+}
+
+/* ---------- Мелкие метки ---------- */
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-2);
+  font-weight: 600; font-size: 13.5px;
+}
+.pill.up { background: var(--up-bg); color: var(--up); }
+.pill.down { background: var(--down-bg); color: var(--down); }
+
+.change { font-weight: 600; font-size: 13px; color: var(--muted); }
+.change.up { color: var(--up); }
+.change.down { color: var(--down); }
+
+.tag {
+  display: inline-block; padding: 2px 8px; border-radius: 6px;
+  background: var(--surface-2); color: var(--muted);
+  font-size: 11px; font-weight: 600; vertical-align: middle;
+}
+.tag-buy { background: var(--up-bg); color: var(--up); }
+.tag-sell { background: var(--down-bg); color: var(--down); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line-2);
+  font-size: 12.5px; font-weight: 600; color: var(--text-2); cursor: pointer;
+}
+.chip:hover { border-color: var(--text); color: var(--text); }
+
+/* Индикатор связи */
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.status.live i { background: var(--up); animation: pulse 2s infinite; }
+.status.poll i { background: var(--warn); }
+.status.error i { background: var(--down); }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--up) 50%, transparent); }
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---------- Главный блок с суммой ---------- */
+.hero { padding: 24px; }
+.hero-label-row { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-weight: 500; }
+.hero-value {
+  margin: 6px 0 10px;
+  font-size: clamp(32px, 6.4vw, 48px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1;
+  word-break: break-word;
+}
+.hero-profit { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+.stat { min-width: 0; padding: 11px 13px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.stat span { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+.stat b { display: block; margin-top: 2px; font-size: 15.5px; font-weight: 600; overflow-wrap: anywhere; }
+
+.hint {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-top: 18px; padding: 14px; border-radius: 14px;
+  background: var(--surface-2); color: var(--text-2); font-size: 14px;
+}
+
+.empty { padding: 26px 10px; text-align: center; color: var(--muted); font-size: 14px; }
+.empty svg { width: 34px; height: 34px; opacity: .45; margin-bottom: 6px; }
+
+@media (max-width: 1100px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .hero { padding: 20px; }
+  .card { padding: 16px; }
+  .section-header { margin: 24px 0 12px; }
+}
+
+/* ---------- Круговая диаграмма ---------- */
+.allocation { display: flex; align-items: center; gap: 18px; }
+.donut-wrap { position: relative; width: 132px; height: 132px; flex: none; }
+.donut { width: 100%; height: 100%; }
+.donut-center {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  text-align: center; font-size: 12px; color: var(--muted); line-height: 1.2;
+}
+.donut-center b { display: block; font-size: 20px; color: var(--text); }
+.legend { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.legend-item { display: flex; align-items: center; gap: 8px; padding: 3px 4px; border-radius: 8px; font-size: 13.5px; cursor: pointer; }
+.legend-item:hover { background: var(--hover); }
+.legend-item i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+.legend-item b { font-weight: 600; }
+.legend-item span { margin-left: auto; color: var(--muted); }
+
+/* ---------- Логотип актива ---------- */
+.logo {
+  position: relative; flex: none; overflow: hidden;
+  width: 36px; height: 36px; border-radius: 11px;
+  display: grid; place-items: center;
+  background: hsl(var(--hue) 18% 52%); color: #fff;
+  font-weight: 700; font-size: 14px;
+}
+/* Картинка появляется только когда загрузилась, до этого видна буква */
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--surface); opacity: 0; transition: opacity .2s; }
+.logo img.loaded { opacity: 1; }
+.logo-stock img { background: #fff; padding: 4px; }
+.logo-lg { width: 46px; height: 46px; border-radius: 14px; font-size: 18px; }
+
+/* ---------- Карточки активов ---------- */
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.asset-card {
+  min-width: 0;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  text-align: left; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.asset-card:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.asset-card-add {
+  min-height: 170px; align-items: center; justify-content: center; gap: 10px;
+  background: transparent; border-style: dashed; color: var(--muted); font-weight: 500; font-size: 14px;
+}
+.asset-card-add svg { width: 28px; height: 28px; }
+.asset-card-add:hover { color: var(--text); border-color: var(--text); box-shadow: none; }
+
+.asset-card-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.asset-name { flex: 1; min-width: 0; line-height: 1.2; }
+.asset-name b { display: block; font-size: 15px; }
+.asset-name small, .asset-cell small { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.asset-price {
+  margin-top: 6px; border-radius: 6px;
+  font-size: 21px; font-weight: 700; letter-spacing: -.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.asset-change-mobile { display: none; }
+
+.sparkline { height: 46px; margin: 2px -2px 0; }
+.sparkline svg { display: block; width: 100%; height: 100%; }
+
+.day-range { height: 46px; display: flex; flex-direction: column; justify-content: center; }
+.range-track { position: relative; height: 4px; border-radius: 4px; background: var(--line-2); }
+.range-track i {
+  position: absolute; top: 50%; left: var(--pos, 50%);
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--text); box-shadow: 0 0 0 3px var(--surface);
+  transform: translate(-50%, -50%); transition: left .4s;
+}
+.range-labels { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; font-weight: 500; color: var(--muted); }
+.no-key { height: 46px; display: flex; align-items: center; font-size: 12.5px; color: var(--muted); }
+
+.asset-holding {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 4px; padding-top: 9px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--muted);
+}
+.asset-holding b { color: var(--text); font-weight: 600; }
+
+/* Вспышка при изменении цены */
+.flash-up { animation: flash-up .9s; }
+.flash-down { animation: flash-down .9s; }
+@keyframes flash-up { 0% { background: var(--up-bg); color: var(--up); } 100% { background: transparent; } }
+@keyframes flash-down { 0% { background: var(--down-bg); color: var(--down); } 100% { background: transparent; } }
+
+@media (max-width: 560px) {
+  .asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .asset-card { padding: 13px; border-radius: 16px; }
+  .asset-card .logo { width: 30px; height: 30px; }
+  .asset-price { font-size: 17px; }
+  .asset-card-top .change { display: none; }
+  .asset-change-mobile { display: block; }
+  .asset-holding { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .range-labels { font-size: 10.5px; }
+  .range-labels span:nth-child(2) { display: none; }
+}
+
+/* ---------- Таблица позиций ---------- */
+.table { padding: 6px 0; overflow: hidden; }
+.table-row {
+  display: grid; grid-template-columns: minmax(0, 2fr) 1fr 1fr 1.15fr 1.3fr .6fr;
+  gap: 12px; align-items: center;
+  padding: 13px 20px; border-top: 1px solid var(--line);
+  cursor: pointer; transition: background .15s;
+}
+.table-row:hover { background: var(--hover); }
+.table-head {
+  border-top: 0; cursor: default; padding-top: 10px; padding-bottom: 8px;
+  color: var(--muted); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+}
+.table-head:hover { background: transparent; }
+.col-right { text-align: right; }
+.sub { display: block; margin-top: 1px; font-size: 12px; }
+.asset-cell { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.asset-cell div { min-width: 0; line-height: 1.25; }
+.asset-cell b { display: block; }
+
+@media (max-width: 760px) {
+  .table-row { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 14px; }
+  .table-head, .hide-narrow { display: none; }
+}
+
+/* ---------- Список сделок ---------- */
+.trades { display: flex; flex-direction: column; }
+.trade {
+  display: grid; grid-template-columns: 92px minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1.2fr) auto;
+  gap: 12px; align-items: center;
+  padding: 12px 20px; border-top: 1px solid var(--line);
+}
+.trade:first-child { border-top: 0; }
+.trade-date { color: var(--muted); font-size: 13px; }
+.trade-asset { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; }
+.trade-qty { font-size: 13.5px; color: var(--text-2); }
+.trade-sum { font-size: 14px; font-weight: 600; }
+.trade-qty small, .trade-sum small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.trade-sum small.up { color: var(--up); }
+.trade-sum small.down { color: var(--down); }
+.trade-actions { display: flex; gap: 2px; }
+.trade-note { grid-column: 1 / -1; margin-top: -6px; font-size: 12.5px; color: var(--muted); }
+
+/* Сложенный вид сделки: на телефоне и внутри окна актива.
+   Сверху актив и кнопки, ниже дата, количество и сумма. */
+.trades-compact .trade { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; padding: 11px 0; }
+.trades-compact .trade-asset { order: 1; }
+.trades-compact .trade-actions { order: 1; grid-row: span 2; }
+.trades-compact .trade-date { order: 2; grid-column: 1; }
+.trades-compact .trade-qty { order: 3; grid-column: 1 / -1; }
+.trades-compact .trade-sum { order: 4; grid-column: 1 / -1; }
+
+@media (max-width: 760px) {
+  .trade { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px 14px; }
+  .trade-asset { order: 1; }
+  .trade-actions { order: 1; grid-row: span 2; }
+  .trade-date { order: 2; grid-column: 1; }
+  .trade-qty { order: 3; grid-column: 1 / -1; }
+  .trade-sum { order: 4; grid-column: 1 / -1; }
+}
+
+/* ---------- Пары «название — значение» ---------- */
+.kv { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.kv span { color: var(--muted); }
+.kv b { font-weight: 600; text-align: right; }
+
+/* ---------- Модальные окна ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: var(--overlay);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  animation: fade-in .15s;
+}
+.modal-box {
+  width: 100%; max-width: 520px; max-height: calc(100vh - 48px); overflow: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow);
+  animation: pop-in .18s ease-out;
+  overscroll-behavior: contain;
+}
+.modal-wide { max-width: 1100px; }
+.modal-header {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.modal-header h3 { flex: 1; font-size: 17px; }
+.modal-body { padding: 18px 20px 22px; }
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+@keyframes slide-up { from { opacity: .4; transform: translateY(40px); } }
+
+/* На телефоне окно выезжает снизу */
+@media (max-width: 700px) {
+  .modal { padding: 0; align-items: flex-end; }
+  .modal-box {
+    max-height: 94vh; border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: slide-up .22s ease-out;
+  }
+  .modal-wide { height: 100%; max-height: 100%; border-radius: 0; padding-top: env(safe-area-inset-top); }
+  .modal-header { padding: 12px 14px; }
+  .modal-body { padding: 14px; }
+}
+
+/* ---------- Формы в окнах ---------- */
+.form { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.row-2-narrow { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; }
+.input-with-btn { display: flex; gap: 8px; }
+.input-with-btn input { flex: 1; }
+.preview { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px; background: var(--surface-2); font-size: 14px; }
+.preview .kv { border: 0; padding: 0; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.form-actions .btn { min-width: 120px; }
+.form-error { color: var(--down); font-size: 13px; font-weight: 600; }
+@media (max-width: 700px) { .form-actions .btn { flex: 1; } }
+
+/* ---------- Уведомления ---------- */
+#toasts {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 100;
+  bottom: calc(90px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+@media (min-width: 901px) { #toasts { bottom: 28px; } }
+.toast {
+  max-width: 90vw; padding: 10px 16px; border-radius: 12px;
+  background: var(--text); color: var(--bg);
+  font-weight: 600; font-size: 14px; box-shadow: var(--shadow);
+  animation: pop-in .2s;
+}
+.toast-error { background: var(--down); color: #fff; }
